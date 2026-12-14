@@ -5,7 +5,7 @@ Installeras från webbläsaren: "Lägg till på hemskärmen" i Safari eller Chro
 
 ## Vad som finns
 
-- Inloggning med e-postlänk (inget lösenord)
+- Registrering och inloggning med e-post och lösenord direkt i appen
 - Hem: nästa pass, kommande pass och "Mina pass", senaste nyheterna
 - Kalender med veckoremsa och filter på typ
 - Pass: plats som öppnas i Google Maps, rutt från klubbens ruttlista, "Mer info", Kommer / Kommer inte, tempogrupper, lista över vilka som kommer
@@ -43,6 +43,10 @@ npm run dev
 2. Supabase-adressen och den publika nyckeln ligger redan i `.env.production`, så inga miljövariabler behövs.
 3. Tryck **Deploy**. Varje push till `main` publiceras automatiskt.
 4. Lägg in Vercel-adressen som Site URL i Supabase (steg 1.5).
+
+Alternativ: [Percher](https://percher.app) läser `percher.toml` och bygger appen själv.
+
+I Supabase: stäng av **Authentication -> Sign In / Providers -> Email -> Confirm email**, så kan medlemmar skapa konto direkt utan mejl.
 
 ## Senare
 

@@ -3,6 +3,8 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  // Percher serves the built app with `vite preview` behind its own domain.
+  preview: { host: '0.0.0.0', port: 3000, strictPort: true, allowedHosts: true },
   plugins: [
     react(),
     VitePWA({

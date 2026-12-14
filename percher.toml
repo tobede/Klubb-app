@@ -1,0 +1,11 @@
+[app]
+name = "klubbapp"
+runtime = "node"
+
+[build]
+command = "npm ci && npm run build"
+
+[web]
+port = 3000
+command = "npx vite preview"
+health = "/"

@@ -10,16 +10,19 @@ interface AuthState {
   isLeader: boolean
   isAdmin: boolean
   refreshProfile: () => Promise<void>
+  recovering: boolean
+  doneRecovering: () => void
 }
 
 const AuthCtx = createContext<AuthState>({
-  session: null, profile: null, loading: true, isLeader: false, isAdmin: false, refreshProfile: async () => {},
+  session: null, profile: null, loading: true, isLeader: false, isAdmin: false, refreshProfile: async () => {}, recovering: false, doneRecovering: () => {},
 })
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
+  const [recovering, setRecovering] = useState(false)
 
   const loadProfile = useCallback(async (userId: string | undefined) => {
     if (!userId) return setProfile(null)
@@ -33,7 +36,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await loadProfile(data.session?.user.id)
       setLoading(false)
     })
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovering(true)
       setSession(s)
       loadProfile(s?.user.id)
     })
@@ -48,6 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isLeader: role === 'leader' || role === 'admin',
         isAdmin: role === 'admin',
         refreshProfile: () => loadProfile(session?.user.id),
+        recovering, doneRecovering: () => setRecovering(false),
       }}
     >
       {children}

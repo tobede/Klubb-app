@@ -11,11 +11,13 @@ import { Members } from './pages/Members'
 import { News } from './pages/News'
 import { NewsCompose } from './pages/NewsCompose'
 import { Profile } from './pages/Profile'
+import { SetPassword } from './pages/SetPassword'
 
 function Gate() {
-  const { session, loading } = useAuth()
+  const { session, loading, recovering, doneRecovering } = useAuth()
   if (loading) return <div className="app"><p className="muted" style={{ paddingTop: 80, textAlign: 'center' }}>Laddar…</p></div>
   if (!session) return <Login />
+  if (recovering) return <SetPassword onDone={doneRecovering} />
   return (
     <Routes>
       <Route element={<Layout />}>
