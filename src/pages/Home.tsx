@@ -4,7 +4,7 @@ import { ActivityItem } from '../components/ActivityItem'
 import { useAuth } from '../lib/auth'
 import { listActivities, listNews } from '../lib/data'
 import { formatStamp, formatWhen } from '../lib/format'
-import type { Activity, News } from '../lib/types'
+import { TYPE_LABEL, type Activity, type News } from '../lib/types'
 
 export function Home() {
   const { profile, session } = useAuth()
@@ -28,7 +28,7 @@ export function Home() {
       <h1>Välkommen{firstName ? `, ${firstName}` : ''}</h1>
       {next ? (
         <Link to={`/pass/${next.id}`} className="hero" style={{ display: 'block' }}>
-          <div className="label">Nästa pass · {next.type}</div>
+          <div className="label">Nästa pass · {TYPE_LABEL[next.type]}</div>
           <div className="title">{next.title}</div>
           <div className="meta">{formatWhen(next.starts_at)} · {next.place}</div>
           <div className="row">

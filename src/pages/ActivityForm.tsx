@@ -4,7 +4,7 @@ import { TopBar } from '../components/Layout'
 import { useAuth } from '../lib/auth'
 import { getActivity, saveActivity, searchRoutes } from '../lib/data'
 import { addDays, toLocalInput } from '../lib/format'
-import { ACTIVITY_TYPES, DEFAULT_GROUPS, type ActivityType, type Route } from '../lib/types'
+import { ACTIVITY_TYPES, DEFAULT_GROUPS, TYPE_LABEL, type ActivityType, type Route } from '../lib/types'
 
 function defaultStart() {
   const d = addDays(new Date(), 1)
@@ -73,7 +73,7 @@ export function ActivityForm() {
         <label>Typ</label>
         <div className="chips">
           {ACTIVITY_TYPES.map((t) => (
-            <button type="button" key={t} className={'pill' + (type === t ? ' on' : '')} onClick={() => setType(t)}>{t}</button>
+            <button type="button" key={t} className={'pill' + (type === t ? ' on' : '')} onClick={() => setType(t)}>{TYPE_LABEL[t]}</button>
           ))}
         </div>
       </div>

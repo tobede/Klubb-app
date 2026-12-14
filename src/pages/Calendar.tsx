@@ -3,7 +3,7 @@ import { ActivityItem } from '../components/ActivityItem'
 import { useAuth } from '../lib/auth'
 import { listActivities } from '../lib/data'
 import { addDays, sameDay, startOfWeek } from '../lib/format'
-import { ACTIVITY_TYPES, type Activity, type ActivityType } from '../lib/types'
+import { ACTIVITY_TYPES, TYPE_LABEL, type Activity, type ActivityType } from '../lib/types'
 
 const wd = ['Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör', 'Sön']
 const monthFmt = new Intl.DateTimeFormat('sv-SE', { month: 'long', year: 'numeric' })
@@ -45,7 +45,7 @@ export function Calendar() {
       <div className="chips" style={{ marginBottom: 14 }}>
         <button className={'pill' + (!filter ? ' on' : '')} onClick={() => setFilter(null)}>Alla</button>
         {ACTIVITY_TYPES.map((t) => (
-          <button key={t} className={'pill' + (filter === t ? ' on' : '')} onClick={() => setFilter(t)}>{t}</button>
+          <button key={t} className={'pill' + (filter === t ? ' on' : '')} onClick={() => setFilter(t)}>{TYPE_LABEL[t]}</button>
         ))}
       </div>
       <div className="list">

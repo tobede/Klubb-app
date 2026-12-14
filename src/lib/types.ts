@@ -50,3 +50,7 @@ export interface News {
 export const ACTIVITY_TYPES: ActivityType[] = ['Klubbrunda', 'Träning', 'Lopp', 'Möte']
 export const DEFAULT_GROUPS = ['28 km/h', '30 km/h', '33 km/h']
 export const ROLE_LABEL: Record<Role, string> = { member: 'Medlem', leader: 'Ledare', admin: 'Admin' }
+// Display names. The database keeps the stored values ('Lopp' is shown as "Tävling").
+export const TYPE_LABEL: Record<ActivityType, string> = {
+  Klubbrunda: 'Klubbrunda', Träning: 'Träning', Lopp: 'Tävling', Möte: 'Möte',
+}

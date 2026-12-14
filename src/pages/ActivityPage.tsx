@@ -6,7 +6,7 @@ import { TopBar } from '../components/Layout'
 import { useAuth } from '../lib/auth'
 import { deleteActivity, getActivity, setSignup } from '../lib/data'
 import { formatWhen, mapsUrl, routeHost } from '../lib/format'
-import type { Activity } from '../lib/types'
+import { TYPE_LABEL, type Activity } from '../lib/types'
 
 export function ActivityPage() {
   const { id } = useParams()
@@ -45,7 +45,7 @@ export function ActivityPage() {
 
   return (
     <>
-      <TopBar title={a.type} />
+      <TopBar title={TYPE_LABEL[a.type]} />
       <div className="hero" style={{ marginTop: 12 }}>
         <div className="title">{a.title}</div>
         <div className="meta">{formatWhen(a.starts_at)}</div>
