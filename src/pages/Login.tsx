@@ -47,8 +47,9 @@ export function Login() {
   return (
     <div className="app" style={{ paddingTop: 60 }}>
       <div className="hero">
-        <div className="label">Klubbapp</div>
-        <div className="title">Välkommen</div>
+        <div className="label">Välkommen till</div>
+        <div className="title">VeloMates</div>
+        <div className="meta" style={{ fontWeight: 700, marginBottom: 6 }}>Starkare tillsammans.</div>
         <div className="meta">{mode === 'signup' ? 'Skapa ett konto med din e-post och ett lösenord.' : 'Logga in med din e-post och ditt lösenord.'}</div>
       </div>
       {!isConfigured && <p className="error">Appen är inte kopplad till Supabase än (se README).</p>}

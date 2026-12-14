@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Klubbapp',
-        short_name: 'Klubbapp',
-        description: 'Pass, anmälningar och nyheter för klubben',
+        name: 'VeloMates',
+        short_name: 'VeloMates',
+        description: 'VeloMates – Starkare tillsammans.',
         lang: 'sv',
         start_url: '/',
         display: 'standalone',

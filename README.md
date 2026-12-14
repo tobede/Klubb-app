@@ -1,4 +1,6 @@
-# Klubbapp
+# VeloMates
+
+*Starkare tillsammans.*
 
 En enkel klubbapp (PWA) för pass, anmälningar, nyheter och medlemmar. Byggd med React + Vite och Supabase.
 Installeras från webbläsaren: "Lägg till på hemskärmen" i Safari eller Chrome.
