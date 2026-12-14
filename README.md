@@ -20,11 +20,12 @@ Roller: den **första** som loggar in blir admin. Alla andra blir medlemmar till
 
 1. Skapa ett gratis konto på https://supabase.com och ett nytt projekt (region: Stockholm/eu-north-1 om det finns).
 2. Gå till **SQL Editor -> New query**, klistra in hela `supabase/migrations/0001_init.sql` och tryck **Run**.
-3. (Valfritt) Kör `supabase/seed_rundor.sql` på samma sätt för att lägga in klubbens 130 rutter.
-4. Gå till **Authentication -> URL Configuration**:
+3. Kör `supabase/migrations/0002_grants.sql` på samma sätt.
+4. (Valfritt) Kör `supabase/seed_rundor.sql` på samma sätt för att lägga in klubbens 130 rutter.
+5. Gå till **Authentication -> URL Configuration**:
    - *Site URL*: adressen där appen ligger, t.ex. `https://klubbapp.vercel.app`
    - *Redirect URLs*: lägg till samma adress och `http://localhost:5173`
-5. Hämta **Project URL** och **anon public key** under **Project Settings -> API**.
+6. Hämta **Project URL** och **anon public key** under **Project Settings -> API**.
 
 Obs: gratisprojekt pausas efter 7 dagar utan aktivitet. Logga in i appen ibland, eller väck projektet i Supabase.
 
@@ -41,7 +42,7 @@ npm run dev
 1. Logga in på https://vercel.com med GitHub och välj **Add New -> Project -> klubbapp**.
 2. Supabase-adressen och den publika nyckeln ligger redan i `.env.production`, så inga miljövariabler behövs.
 3. Tryck **Deploy**. Varje push till `main` publiceras automatiskt.
-4. Lägg in Vercel-adressen som Site URL i Supabase (steg 1.4).
+4. Lägg in Vercel-adressen som Site URL i Supabase (steg 1.5).
 
 ## Senare
 
