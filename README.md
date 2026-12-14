@@ -39,7 +39,7 @@ npm run dev
 ## 3. Publicera på Vercel (gratis)
 
 1. Logga in på https://vercel.com med GitHub och välj **Add New -> Project -> klubbapp**.
-2. Under *Environment Variables*, lägg in `VITE_SUPABASE_URL` och `VITE_SUPABASE_ANON_KEY`.
+2. Supabase-adressen och den publika nyckeln ligger redan i `.env.production`, så inga miljövariabler behövs.
 3. Tryck **Deploy**. Varje push till `main` publiceras automatiskt.
 4. Lägg in Vercel-adressen som Site URL i Supabase (steg 1.4).
 
