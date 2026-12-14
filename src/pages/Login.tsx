@@ -6,6 +6,17 @@ export function Login() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [code, setCode] = useState('')
+
+  // The email holds both a link and a 6-digit code. The code is for the app on the
+  // iPhone home screen, since links there open in Safari instead of the app.
+  async function verify(e: React.FormEvent) {
+    e.preventDefault()
+    setBusy(true); setError('')
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' })
+    setBusy(false)
+    if (error) setError('Koden stämmer inte eller är för gammal.')
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -32,7 +43,16 @@ export function Login() {
       {sent ? (
         <div className="card" style={{ marginTop: 18 }}>
           <b>Kolla din e-post</b>
-          <p className="muted">Vi har skickat en inloggningslänk till {email}. Öppna den på den här enheten.</p>
+          <p className="muted">Vi har skickat ett mejl till {email}. Tryck på länken, eller skriv in koden från mejlet här.</p>
+          <form onSubmit={verify}>
+            <div className="field">
+              <label htmlFor="code">Kod</label>
+              <input id="code" className="input" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,8}"
+                value={code} onChange={(e) => setCode(e.target.value)} placeholder="123456" />
+            </div>
+            {error && <p className="error">{error}</p>}
+            <button className="pill primary" disabled={busy || code.trim().length < 6}>Logga in med kod</button>
+          </form>
         </div>
       ) : (
         <form onSubmit={submit} style={{ marginTop: 18 }}>
@@ -41,7 +61,7 @@ export function Login() {
             <input id="email" className="input" type="email" required autoComplete="email"
               value={email} onChange={(e) => setEmail(e.target.value)} placeholder="namn@exempel.se" />
           </div>
-          {error && <p className="error">{error}</p>}
+          {!sent && error && <p className="error">{error}</p>}
           <button className="pill primary" disabled={busy || !isConfigured} style={{ width: '100%', justifyContent: 'center', padding: 14 }}>
             {busy ? 'Skickar…' : 'Skicka inloggningslänk'}
           </button>
